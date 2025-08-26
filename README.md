@@ -201,5 +201,5 @@ MIT © Release Cinema contributors
 | --- | --- |
 | [![Trailer](assets/trailer.gif)](assets/trailer.mp4) | ![CLI Simulation](assets/cli_sim.gif) |
 
-_Last updated: 2025-08-18 • Range: `v0.2.5` → `HEAD`_
+_Last updated: 2025-08-26 • Range: `v0.2.5` → `HEAD`_
 <!-- GALLERY:END -->

@@ -1,39 +1,46 @@
 {
-  "name": "release-cinema",
-  "version": "0.2.5",
-  "description": "Render a short trailer (GIF/MP4) for your releases + a CLI simulation of the release run. Zero-dep Node CLI + GitHub Action.",
-  "license": "MIT",
-  "type": "module",
-  "bin": {
-    "release-cinema": "bin/release-cinema.mjs"
-  },
-  "files": [
-    "bin",
-    "README.md",
-    "LICENSE",
-    ".github/actions/release-cinema/action.yml"
-  ],
-  "keywords": [
-    "release",
-    "gif",
-    "video",
-    "trailer",
-    "github-actions",
-    "ffmpeg",
-    "imagemagick"
-  ],
-  "engines": {
-    "node": ">=18"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/hunt3r157/release-cinema.git"
-  },
-  "bugs": {
-    "url": "https://github.com/hunt3r157/release-cinema/issues"
-  },
-  "homepage": "https://github.com/hunt3r157/release-cinema#readme",
-  "scripts": {
-    "cinema": "node bin/release-cinema.mjs render --auto --out-dir assets"
-  }
+	"name": "release-cinema",
+	"version": "0.2.5",
+	"description": "Render a short trailer (GIF/MP4) for your releases + a CLI simulation of the release run. Zero-dep Node CLI + GitHub Action.",
+	"license": "MIT",
+	"type": "module",
+	"bin": {
+		"release-cinema": "bin/release-cinema.mjs"
+	},
+	"files": [
+		"bin",
+		"README.md",
+		"LICENSE",
+		".github/actions/release-cinema/action.yml"
+	],
+	"keywords": [
+		"release",
+		"gif",
+		"video",
+		"trailer",
+		"github-actions",
+		"ffmpeg",
+		"imagemagick"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/hunt3r157/release-cinema.git"
+	},
+	"bugs": {
+		"url": "https://github.com/hunt3r157/release-cinema/issues"
+	},
+	"homepage": "https://github.com/hunt3r157/release-cinema#readme",
+	"scripts": {
+		"cinema": "node bin/release-cinema.mjs render --auto --out-dir assets",
+		"test": "vitest run",
+		"lint": "biome check .",
+		"format": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.13",
+		"vitest": "^4.0.18"
+	}
 }

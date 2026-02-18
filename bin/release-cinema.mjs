@@ -32,10 +32,16 @@ import { parseFlags, parseCommand, usage, coerceArray } from '../src/cli.mjs';
 function fail(msg) { console.error(`✗ ${msg}`); process.exit(1); }
 function q(s) { return '"' + String(s).replace(/([\"\\\\$`])/g, '\\$1') + '"'; }
 
+let _mc = null;
+function mc() {
+  if (_mc !== null) return _mc;
+  try { cp.execSync('magick --version', { stdio: 'pipe' }); _mc = 'magick'; }
+  catch { _mc = 'convert'; }
+  return _mc;
+}
+
 function ensureTools() {
-  try { run('magick --version'); } catch {
-    try { run('convert --version'); } catch { fail('ImageMagick not found. Install via: brew install imagemagick'); }
-  }
+  try { run(`${mc()} --version`); } catch { fail('ImageMagick not found. Install via: brew install imagemagick'); }
   try { run('ffmpeg -version'); } catch { fail('ffmpeg not found. Install via: brew install ffmpeg'); }
 }
 
@@ -54,11 +60,11 @@ function writeTTYImage(text, outPath, theme) {
   const body = String(text);
 
   const base = path.join(tmp, 'base.png');
-  run(['magick', '-size', `${W}x${H}`, `xc:${theme.bg}`, q(base)].join(' '));
+  run([mc(), '-size', `${W}x${H}`, `xc:${theme.bg}`, q(base)].join(' '));
   const cap = path.join(tmp, 'cap.png');
-  run(['magick', '-background', 'none', '-fill', q(theme.fg), '-font', q(theme.mono),
+  run([mc(), '-background', 'none', '-fill', q(theme.fg), '-font', q(theme.mono),
     '-pointsize', '28', q('caption:' + body), q(cap)].join(' '));
-  run(['magick', q(base), q(cap), '-gravity', 'northwest', '-geometry', '+40+40', '-composite', q(outPath)].join(' '));
+  run([mc(), q(base), q(cap), '-gravity', 'northwest', '-geometry', '+40+40', '-composite', q(outPath)].join(' '));
 
   const { brand, watermark } = parseBrandFlags(flags);
   applyBranding(outPath, brand, watermark, theme);

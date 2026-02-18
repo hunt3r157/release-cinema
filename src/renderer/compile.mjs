@@ -2,10 +2,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import cp from 'node:child_process';
 import { run } from '../analyzer/git.mjs';
 import { frameToVideo, xfadeTwo, TRANSITIONS } from './transitions.mjs';
 
 function q(s) { return '"' + String(s).replace(/([\"\\\\$`])/g, '\\$1') + '"'; }
+
+let _mc = null;
+function mc() {
+    if (_mc !== null) return _mc;
+    try { cp.execSync('magick --version', { stdio: 'pipe' }); _mc = 'magick'; }
+    catch { _mc = 'convert'; }
+    return _mc;
+}
 
 /**
  * Compile scene frames into final GIF and MP4 with transitions.
@@ -78,7 +87,7 @@ export function compileLegacy(framePaths, outDir, opts = {}) {
     // For GIF: use ImageMagick (magick for IMv7)
     const gifDelay = Math.max(1, Math.round(slideSeconds * 100));
     const frameGlob = framePaths.length > 0 ? framePaths.map(f => q(f)).join(' ') : `'${outDir}/frame_*.png'`;
-    run(`magick -delay ${gifDelay} -loop 0 ${frameGlob} ${q(gif)}`);
+    run(`${mc()} -delay ${gifDelay} -loop 0 ${frameGlob} ${q(gif)}`);
 
     // For MP4: use ffmpeg
     const inRate = Number.isInteger(slideSeconds) ? `1/${slideSeconds}` : (1 / slideSeconds).toFixed(6);

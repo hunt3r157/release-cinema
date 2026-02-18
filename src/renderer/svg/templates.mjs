@@ -206,9 +206,10 @@ export function highlightsScene(scene, theme, opts = {}) {
             const commitText = commitsByType[g.type] || '';
             const items = commitText.split(', ').filter(Boolean).slice(0, 3);
 
+            const maxChars = Math.floor((cardW - 60) / 8.5);
             const itemsSvg = items.map((item, j) => {
-                  const truncated = item.length > 32 ? item.slice(0, 30) + '…' : item;
-                  return `<text x="${cx + 28}" y="${iconY + iconSize + 74 + j * 26}"
+                  const truncated = item.length > maxChars ? item.slice(0, maxChars - 1) + '…' : item;
+                  return `<text x="${cx + 28}" y="${iconY + iconSize + 74 + j * 28}"
                         fill="${theme.fg}" font-family="${theme.sans}" font-size="15px"
                         opacity="0.7">• ${esc(truncated)}</text>`;
             }).join('\n');
@@ -266,11 +267,6 @@ export function highlightsScene(scene, theme, opts = {}) {
     ${accentLine(W / 2 - 50, H * 0.14, 100, theme)}
 
     ${cards}
-
-    <!-- Narration bar at bottom -->
-    <rect x="0" y="${H - 80}" width="${W}" height="80" fill="${theme.bg}" opacity="0.6"/>
-    <text x="${W / 2}" y="${H - 35}" text-anchor="middle" fill="${theme.fg}"
-          font-family="${theme.sans}" font-size="19px" opacity="0.75">${esc(narrationLines[0] || narration.slice(0, 80))}</text>
   `);
 }
 

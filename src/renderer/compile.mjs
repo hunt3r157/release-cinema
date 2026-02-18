@@ -84,7 +84,7 @@ export function compileLegacy(framePaths, outDir, opts = {}) {
     const inRate = Number.isInteger(slideSeconds) ? `1/${slideSeconds}` : (1 / slideSeconds).toFixed(6);
     // Build a concat file for explicit frame ordering
     const concatFile = path.join(outDir, '_concat.txt');
-    const concatContent = framePaths.map(f => `file '${f}'\nduration ${slideSeconds}`).join('\n');
+    const concatContent = framePaths.map(f => `file '${path.resolve(f)}'\nduration ${slideSeconds}`).join('\n');
     fs.writeFileSync(concatFile, concatContent);
     run(`ffmpeg -y -f concat -safe 0 -i ${q(concatFile)} -vf "fps=${fps},pad=ceil(iw/2)*2:ceil(ih/2)*2" -r ${fps} -pix_fmt yuv420p ${q(mp4)}`);
     try { fs.unlinkSync(concatFile); } catch { }
